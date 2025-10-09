@@ -5,7 +5,7 @@ import dotenv from "dotenv";
 const prisma = new PrismaClient();
 import axios from "axios";
 import { v4 as uuidv4 } from "uuid";
-import redisClient from "../config/redis.js";
+//import redisClient from "../config/redis.js";
 
 const JWT_SECRET = process.env.JWT_SECRET || "your_default_secret";
 dotenv.config();
@@ -88,11 +88,11 @@ export const getUser = async (req, res) => {
       return res.status(401).json({ error: "Unauthorized: User ID missing" });
     }
     // ✅ Check Redis cache first
-    const cachedUser = await redisClient.get(`user:${userId}`);
-    if (cachedUser) {
-      console.log("✅ Returned from Redis cache");
-      return res.status(200).json(JSON.parse(cachedUser));
-    }
+    // const cachedUser = await redisClient.get(`user:${userId}`);
+    // if (cachedUser) {
+    //   console.log("✅ Returned from Redis cache");
+    //   return res.status(200).json(JSON.parse(cachedUser));
+    // }
 
     const user = await prisma.auth.findUnique({
       where: { id: userId },
@@ -118,7 +118,7 @@ export const getUser = async (req, res) => {
 
     const userData = { ...user, breaches: existingBreaches };
 
-    await redisClient.setEx(`user:${userId}`, 60, JSON.stringify(userData));
+    //await redisClient.setEx(`user:${userId}`, 60, JSON.stringify(userData));
 
     console.log("auth final", userData);
 
