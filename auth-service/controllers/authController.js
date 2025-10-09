@@ -83,7 +83,7 @@ export const createUser = async (req, res) => {
 export const getUser = async (req, res) => {
   try {
     const userId = req.headers["x-user-id"];
-
+    console.log("auth", userId);
     if (!userId) {
       return res.status(401).json({ error: "Unauthorized: User ID missing" });
     }
