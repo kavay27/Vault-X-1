@@ -11,7 +11,7 @@ export const verifyToken = (req, res, next) => {
     const token = authHeader.split(" ")[1];
 
     const decoded = jwt.verify(token, JWT_SECRET);
-    //console.log(decoded.id);
+    console.log(decoded.id);
     // Pass along the user info to downstream services
     req.headers["x-user-id"] = decoded.id;
     //req.headers["x-user-role"] = decoded.role;
