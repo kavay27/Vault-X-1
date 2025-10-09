@@ -106,6 +106,7 @@ export const getUser = async (req, res) => {
         createdAt: true,
       },
     });
+    console.log("auth send", user);
 
     if (!user) {
       return res.status(404).json({ error: "User not found" });
@@ -118,6 +119,8 @@ export const getUser = async (req, res) => {
     const userData = { ...user, breaches: existingBreaches };
 
     await redisClient.setEx(`user:${userId}`, 60, JSON.stringify(userData));
+
+    console.log("auth final", userData);
 
     res.status(200).json(userData);
   } catch (err) {
