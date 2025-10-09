@@ -44,6 +44,7 @@ export const UserContextProvider = ({ children }) => {
 
   async function fetchUser() {
     const token = localStorage.getItem("token");
+    console.log(token);
 
     if (!token) {
       setUser(null);
@@ -65,7 +66,7 @@ export const UserContextProvider = ({ children }) => {
       );
 
       setUser(data); // fallback to null if no user in response
-
+      console.log(data);
       setIsAuth(!!data.user); // boolean conversion for safety
     } catch (err) {
       toast.error(`Please Login: ${err.message}`);

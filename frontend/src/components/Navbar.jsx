@@ -15,7 +15,7 @@ const Navbar = ({ user }) => {
   const closeMenu = () => setIsMenuOpen(false);
   const openLogin = () => setShowLogin(true);
   const closeLogin = () => setShowLogin(false);
-  // console.log("hello", user);
+  console.log("hello", user);
   return (
     <>
       {/* Navbar */}
