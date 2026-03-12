@@ -6,7 +6,7 @@ import { PrismaClient } from "@prisma/client";
 const prisma = new PrismaClient();
 import userRoute from "./routes/userRoutes.js";
 import exposeRoute from "./routes/exposeRoute.js";
-import { redisClient } from "./config/redis.js";
+import chatRoute from "./routes/chatRoute.js";
 
 dotenv.config();
 
@@ -15,8 +15,8 @@ const PORT = process.env.PORT || 8081;
 
 app.use(
   cors({
-    origin: true, // allow all origins or specify origin string/array
-    credentials: true, // allow cookies and credentials to be sent
+    origin: true,
+    credentials: true,
   })
 );
 app.use(express.json());
@@ -24,14 +24,15 @@ app.use(morgan("dev"));
 
 app.use("/user", userRoute);
 app.use("/expose", exposeRoute);
+app.use("/chat", chatRoute);
 
 app.get("/", async (req, res) => {
   try {
     await prisma.$connect();
-    console.log("✅ Connected to Neon PostgreSQL database");
+    console.log("Connected to Neon PostgreSQL database");
     res.send("Hello from Neon + Prisma!");
   } catch (err) {
-    console.error("❌ Failed to connect to DB:", err);
+    console.error("Failed to connect to DB:", err);
     res.status(500).send("Database connection failed");
   }
 });
